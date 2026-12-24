@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 import useAuth from "../hook/useAuth";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { getUsers, hashPassword } from "../utils/auth";
 
 const initState = {
   email: "",
@@ -15,20 +16,26 @@ const Login = () => {
 
   const handleInpChange = (e) => {
     const { name, value } = e.target;
-    console.log(name, " : ", value);
-
     setFormData({
       ...formData,
       [name]: value,
     });
   };
 
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = async (e) => {
     e.preventDefault();
-    login(formData);
-    console.log("form Submitted :", formData);
+    const passwordHash = await hashPassword(formData.password);
+    const user = getUsers().find(
+      (u) => u.email === formData.email && u.passwordHash === passwordHash,
+    );
+
+    if (!user) {
+      toast.error("Invalid email or password");
+      return;
+    }
+
+    login(user);
     setFormData(initState);
-    // toast.success("form submitted!");
     navigate("/dashboard");
   };
 
@@ -53,7 +60,7 @@ const Login = () => {
             onChange={handleInpChange}
             className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
             placeholder="name@company.com"
-            required=""
+            required
           />
         </div>
         <div>
@@ -71,33 +78,8 @@ const Login = () => {
             value={formData.password}
             onChange={handleInpChange}
             className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
-            required=""
+            required
           />
-        </div>
-        <div className="flex items-start">
-          <div className="flex items-start">
-            <div className="flex items-center h-5">
-              <input
-                id="remember"
-                type="checkbox"
-                defaultValue=""
-                className="w-4 h-4 border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800"
-                required=""
-              />
-            </div>
-            <label
-              htmlFor="remember"
-              className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
-            >
-              Remember me
-            </label>
-          </div>
-          <a
-            href="#"
-            className="ms-auto text-sm text-blue-700 hover:underline dark:text-blue-500"
-          >
-            Lost Password?
-          </a>
         </div>
         <button
           type="submit"
@@ -107,12 +89,9 @@ const Login = () => {
         </button>
         <div className="text-sm font-medium text-gray-500 dark:text-gray-300">
           Not registered?{" "}
-          <a
-            href="#"
-            className="text-blue-700 hover:underline dark:text-blue-500"
-          >
+          <Link to="/register" className="text-blue-700 hover:underline dark:text-blue-500">
             Create account
-          </a>
+          </Link>
         </div>
       </form>
     </div>

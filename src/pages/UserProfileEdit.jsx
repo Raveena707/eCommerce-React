@@ -1,14 +1,16 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
+import useAuth from "../hook/useAuth";
 
 const UserProfileEdit = () => {
 
-  const [user, setUser] = useState({
-    name: "Raveena",
-    email: "raveenarao3@gmail.com",
-    image: ""
-  });
+  const { user: currentUser, updateUser } = useAuth();
 
-  const [preview, setPreview] = useState("");
+  const [user, setUser] = useState({
+    name: currentUser.name,
+    email: currentUser.email,
+    image: currentUser.image || ""
+  });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,22 +27,26 @@ const UserProfileEdit = () => {
 
     if (!file) return;
 
-    const imageUrl = URL.createObjectURL(file);
+    // Browser storage is small, so limit the picture size
+    if (file.size > 1024 * 1024) {
+      toast.error("Please choose an image under 1 MB");
+      return;
+    }
 
-    setPreview(imageUrl);
-
-    setUser((prev) => ({
-      ...prev,
-      image: file
-    }));
+    const reader = new FileReader();
+    reader.onload = () =>
+      setUser((prev) => ({ ...prev, image: reader.result }));
+    reader.readAsDataURL(file);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    console.log("Updated User:", user);
-
-    alert("Profile Updated!");
+    if (updateUser(user)) {
+      toast.success("Profile updated");
+    } else {
+      toast.error("This email is already registered");
+    }
   };
 
   return (
@@ -56,7 +62,7 @@ const UserProfileEdit = () => {
         <div className="flex justify-center">
           <img
             src={
-              preview ||
+              user.image ||
               "https://cdn-icons-png.flaticon.com/512/149/149071.png"
             }
             alt="profile"

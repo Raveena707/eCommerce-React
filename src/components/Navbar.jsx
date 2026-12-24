@@ -14,7 +14,7 @@ const Navbar = () => {
       <nav className="bg-white sticky top-0 z-10 w-full border-gray-200 dark:bg-gray-900">
         <div className="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-4">
           <Link
-            to="/memo"
+            to="/"
             className="flex items-center space-x-3 rtl:space-x-reverse"
           >
             <img src="vite.svg" className="h-8" alt="Logo" />
@@ -78,36 +78,6 @@ const Navbar = () => {
               </li>
               <li>
                 <NavLink
-                  to="/about"
-                  className={({ isActive }) =>
-                    `block py-2 px-3 rounded-sm bg-transparent md:p-0 text-black dark:text-white ${isActive ? "text-blue-500!" : "hover:text-blue-500!"}`
-                  }
-                >
-                  About
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/hvsdbjhvdbhvdbs"
-                  className={({ isActive }) =>
-                    `block py-2 px-3 rounded-sm bg-transparent md:p-0 text-black dark:text-white ${isActive ? "text-blue-500!" : "hover:text-blue-500!"}`
-                  }
-                >
-                  Services
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/register"
-                  className={({ isActive }) =>
-                    `block py-2 px-3 rounded-sm bg-transparent md:p-0 text-black dark:text-white ${isActive ? "text-blue-500!" : "hover:text-blue-500!"}`
-                  }
-                >
-                  Pricing
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
                   to="/cart"
                   className={({ isActive }) =>
                     `block py-2 px-3 rounded-sm bg-transparent md:p-0 text-black dark:text-white ${isActive ? "text-blue-500!" : "hover:text-blue-500!"}`
@@ -144,7 +114,10 @@ const UserMenu = () => {
         <span className="sr-only">Open user menu</span>
         <img
           className="w-8 h-8 rounded-full"
-          src={user.image}
+          src={
+            user.image ||
+            "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+          }
           alt="user photo"
         />
       </motion.button>
@@ -181,14 +154,6 @@ const UserMenu = () => {
                   className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                 >
                   edit profile
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/user/settings"
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-                >
-                  Settings
                 </NavLink>
               </li>
               <li>

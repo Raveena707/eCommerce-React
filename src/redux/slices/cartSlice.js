@@ -1,8 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  cartItem: [],
-  a:99
+  cartItem: []
 };
 
 export const cartSlice = createSlice({
@@ -10,7 +9,8 @@ export const cartSlice = createSlice({
   initialState,
   reducers: {
     addProductIntoCart: (state, action) => {
-      state.cartItem.push(action.payload);
+      const exists = state.cartItem.some((item) => item.id === action.payload.id);
+      if (!exists) state.cartItem.push(action.payload);
     },
     removeFromCart: (state, action) => {
       state.cartItem = state.cartItem.filter(

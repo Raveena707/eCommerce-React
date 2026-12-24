@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect } from "react";
+import { getUsers, saveUsers } from "../utils/auth";
 
 const AuthContext = createContext();
 
@@ -27,18 +28,24 @@ const AuthContextWrappper = ({ children }) => {
     }
   }, [user]);
 
-  const login = (formData) => {
-    delete formData.password;
-    const userData = {
-      name: "Raveena",
-      email: "raveenarao3@gmail.com",
-      image:
-        "",
-      ...formData,
-    };
-
-    setUser(userData);
+  const login = ({ name, email, image }) => {
+    setUser({ name, email, image });
     setLoggedIn(true);
+  };
+
+  // Returns false if another account already uses the new email
+  const updateUser = (changes) => {
+    const users = getUsers();
+    const taken = users.some(
+      (u) => u.email === changes.email && u.email !== user.email,
+    );
+    if (taken) return false;
+
+    saveUsers(
+      users.map((u) => (u.email === user.email ? { ...u, ...changes } : u)),
+    );
+    setUser({ ...user, ...changes });
+    return true;
   };
 
   const logout = () => {
@@ -47,7 +54,7 @@ const AuthContextWrappper = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, login, logout, user }}>
+    <AuthContext.Provider value={{ isLoggedIn, login, logout, updateUser, user }}>
       {children}
     </AuthContext.Provider>
   );

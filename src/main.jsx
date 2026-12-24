@@ -13,7 +13,7 @@ createRoot(document.getElementById("root")).render(
   <Provider store={store}>
     <PersistGate loading={null} persistor={persistor}>
       <AuthContextWrappper>
-        <RouterProvider router={router} />,
+        <RouterProvider router={router} />
       </AuthContextWrappper>
     </PersistGate>
   </Provider>,
