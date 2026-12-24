@@ -43,7 +43,7 @@ export default LearnJsx;
 import { useState } from "react";
 
 const Layout = () => {// functional component
-  // let name = "Aman";
+  // let name = "Raveena";
   const [num, setNum] = useState(0);
 
   const increment = () => {
