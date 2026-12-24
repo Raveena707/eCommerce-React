@@ -3,8 +3,8 @@ import { useState } from "react";
 const UserProfileEdit = () => {
 
   const [user, setUser] = useState({
-    name: "Aman Tiwari",
-    email: "amantiwari8861@gmail.com",
+    name: "Raveena",
+    email: "raveenarao3@gmail.com",
     image: ""
   });
 

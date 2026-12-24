@@ -41,18 +41,10 @@ const Footer = () => {
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
                   <a
-                    href="https://github.com/amantiwari8861"
+                    href="https://github.com/Raveena707"
                     className="hover:underline "
                   >
                     Github
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://discord.gg/4eeurUVvTy"
-                    className="hover:underline"
-                  >
-                    Discord
                   </a>
                 </li>
               </ul>

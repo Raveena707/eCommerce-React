@@ -30,10 +30,10 @@ const AuthContextWrappper = ({ children }) => {
   const login = (formData) => {
     delete formData.password;
     const userData = {
-      name: "Aman Tiwari",
-      email: "amantiwari8861@gmail.com",
+      name: "Raveena",
+      email: "raveenarao3@gmail.com",
       image:
-        "https://media.licdn.com/dms/image/v2/D5603AQF6Jg0zTVWBzQ/profile-displayphoto-scale_200_200/B56ZjazRsiH8Ac-/0/1756017532600?e=2147483647&v=beta&t=ZjjwETYcdYZ464B7MlBjEaAzoNvkmWwalikR8gYsnUE",
+        "",
       ...formData,
     };
 
