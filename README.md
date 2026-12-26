@@ -2,6 +2,16 @@
 
 A shopping front end built with React.
 
+## Screenshots
+
+### Home
+![eCom home page](screenshots/home.png)
+
+### Product list
+![Product list](screenshots/products.png)
+
+Products are loaded from [Fake Store API](https://fakestoreapi.com).
+
 ## Features
 - Product listings
 - Shopping cart
